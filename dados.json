@@ -1,0 +1,25 @@
+{
+    "empresa": "Nome Da Empresa Real",
+    "cnpj": "12345678901234",
+    "endereco": "Rua R SUPER REAL, 242 - Bairro QUE EXISTE - Do Mundo",
+    "funcionarios": [
+        {
+            "id": "1",
+            "nome": "Primeiro Nome Funcionário",
+            "cargo": "0001 - Professor (A)",
+            "matricula": "00000000321",
+            "dept": "000002 - OPERACIONAL",
+            "admiss": "01/03/2025",
+            "cpf": "12345678911"
+        },
+        {
+            "id": "2",
+            "nome": "Outro Nome",
+            "cargo": "0001 - Professor (A)",
+            "matricula": "00000000411",
+            "dept": "000002 - OPERACIONAL",
+            "admiss": "01/03/2024",
+            "cpf": "76543212345"
+        }
+    ]
+}

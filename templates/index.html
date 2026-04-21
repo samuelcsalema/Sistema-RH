@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title> Contracheque</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+</head>
+<body>
+    <div class="formulario {{ 'hidden' if salario_bruto }}">
+        <h2>Calculadora de Salário</h2> <br><br>
+        <form id="formSalario" action="/" method="GET">
+            <label>Selecione o Funcionário:</label>
+            <select name="id_funcionario" required>
+                <option value="" disabled selected> Selecione um Professor </option>
+                {% for f in professores %}
+                    <option value="{{ f.id }}">{{ f.nome }}</option>
+                {% endfor %}
+            </select><br><br>
+            <label>Número de Turmas:</label>
+            <input type="number" name="turmas" value="0"><br><br>
+            <label>Número de Turmas de 80 Minutos:</label>
+            <input type="number" name="turmas_80" value="0"><br><br>
+            <label>Horas Extras:</label>
+            <input type="text" name="horas_extras" value="0"><br><br>
+            <label>Vale Transporte?</label>
+            <select name="vt" required>
+                <option value="n">Não</option>
+                <option value="s">Sim</option>
+            </select> <br><br>
+            <button type="submit">Calcular</button>
+        </form>
+    </div>
+
+    <div class="contracheque {{ '' if salario_bruto else 'hidden' }}">
+        {% if salario_bruto %}
+        <header class="dados-empresa">
+            <h2 class="nome-empresa"> {{ config.empresa }}</h2>
+            <p class="texto-cabecalho"> {{ config.cnpj[:2] }}.{{ config.cnpj[2:5] }}.{{ config.cnpj[5:8] }}/{{ config.cnpj[8:12] }}-{{ config.cnpj[12:14] }} </p>
+            <h4 class="endereço-empresa"> {{ config.endereco }} </h4>
+            <p class="texto-cabecalho"> Demonstrativo de Pagamento </p>
+        </header>
+        {% if selecionado %}
+        <div class="dados-funcionario">
+            <div class="linha">
+                <p><span>Func.:</span> {{ selecionado.matricula[-6:] }} - {{ selecionado.nome }}</p>
+                <p id="sem-borda"></p>
+                <p><span>Período:</span> {{ periodo }} </p>
+            </div>
+            <div class="linha">
+                <p><span>Cargo:</span> {{ selecionado.cargo }} </p>
+                <p><span>Matrícula:</span> {{ selecionado.matricula }} </p>
+                <p><span>CTPS:</span> {{ selecionado.cpf [:-4] }} / {{ selecionado.cpf [-5:] }}</p>
+            </div>
+            <div class="linha">
+                <p><span>Depto.:</span> {{ selecionado.dept }} </p>
+                <p><span>Admissão:</span> {{ selecionado.admiss }} </p>
+                <p><span>CPF:</span> {{ selecionado.cpf [:3] }}.{{ selecionado.cpf [3:6] }}.{{ selecionado.cpf [6:9] }}-{{ selecionado.cpf [-2:] }}</p>
+            </div>
+        </div>
+        {% endif %}
+        <div class="valores">
+            <div class="titulos">
+                <h3 id="verbas"> Verbas </h3>
+                <h3 id="refs"> Referência </h3>
+                <h3 id="venc"> Vencimentos </h3>
+                <h3 id="desc"> Descontos </h3>
+            </div>
+            <div class="saldos">
+                <div class="cards" id="card1">
+                    <p> 0004 - Salário Mensal Horista </p>
+                    <p> 0510 - Arredondamento </p>
+                    <p> 1014 - Rep. Remunerado </p>
+                    <p> 1030 - Adic. Extra Classe (10%) </p>
+                    <p> 1038 - Carga Horaria Variavel </p>
+                    <p> 0094 - Vale Transporte </p>
+                    <p> 0520 - Desconto INSS </p>
+                </div>
+                <div class="cards" id="card2">
+                    <p> {{ (horas_mes) }} </p>
+                    <p> </p> <br>
+                    <p> 1,00 </p>
+                    <p> 1,00 </p>
+                    <p> {{ (horas_extras) }} </p>
+                    <p> 1,00 </p>
+                    <p> {{ (valor_desc) }} </p>
+                </div>
+                <div class="cards" id="card3">
+                    <p> {{ (salario_mensal_horista) }} </p>
+                    <br>
+                    <p> {{ (dsr) }} </p>
+                    <p> {{ (extra_classe) }} </p>
+                    <p> {{ (carga_horaria_variavel) }} </p>
+                </div>
+                <div class="cards" id="card4">
+                    <p></p><br>
+                    <p></p><br>
+                    <p></p><br>
+                    <p></p><br>
+                    <p></p><br>
+                    <p> {{ inss }}</p>
+                    <p> {{ (vt) }}</p>
+                </div>
+            </div>
+            <div class="totais">
+                <div class="linha-totais">
+                    <div class="valores-totais" id="bruto">
+                        <h3> Total: </h3>
+                        <p> {{ (salario_bruto) }} </p>
+                    </div>
+                    <div class="valores-totais" id="desc-total">
+                        <h3> Total: </h3>
+                        <p> {{ (total_desc) }} </p>
+                    </div>
+                </div>
+                <div class="linha-totais">
+                    <div class="valores-totais" id="liquido">
+                        <h3> Valor Líquido: </h3>
+                        <p> {{ (salario_liquido) }} </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="recebimento">
+            <p> Recebi o valor líquido descrito neste recibo em <span>____/____/____</span></p>
+            <div class="assinatura">
+                <p>Assinatura:</p>
+                <svg width="475" height="20">
+                    <line x1="0" y1="15" x2="470" y2="15" stroke="black" stroke-width="0.5" />
+                </svg>
+            </div>
+        </div>
+        <footer>
+            <div class="coluna">
+                <h3> Salário Base </h3>
+                <p> {{ (hora_aula) }} </p>
+            </div>
+            <div class="coluna">
+                <h3> Sal. Contr INSS </h3>
+                <p> {{ (salario_bruto) }} </p>
+            </div>
+            <div class="coluna">
+                <h3> Base Cálc. FGTS </h3>
+                <p> {{ (salario_bruto) }} </p>
+            </div>
+            <div class="coluna">
+                <h3> FGTS do Mês </h3>
+                <p> {{ (fgts) }} </p>
+            </div>
+            <div class="coluna">
+                <h3> Base Cálc. IRRF </h3>
+                <p> {{ (base_irrf) }} </p>
+            </div>
+            <div class="coluna" id="f-irrf">
+                <h3> Faixa IRRF </h3>
+                <p> {{ faixa_irrf }} </p>
+            </div>            
+        </footer>
+        {% endif %}
+    </div>
+    <button class="voltar" onclick="Voltar()"> Voltar </button>
+    <script src="{{ url_for('static', filename='index.js') }}"></script>
+</body>
+</html>

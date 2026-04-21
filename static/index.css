@@ -1,0 +1,212 @@
+/* ===================
+    Geral
+   =================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family:Arial, Helvetica, sans-serif;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.hidden {
+    display: none !important;
+}
+/* ===================
+    Formulário
+   =================== */
+   
+/* ===================
+    Contracheque
+   =================== */
+
+.contracheque {
+    display: flex;
+    outline: 6px solid #000000;
+    width: 1000px;
+    margin-top: 10px;
+    margin-bottom: 50px;
+    flex-direction: column;
+    box-sizing: content-box;
+    justify-content: center;
+}
+/* ===================
+    Dados da Empresa
+   =================== */
+
+header {
+    outline: 6px solid #000000;
+}
+.dados-empresa {
+    text-align: center;
+    font-weight: bold;
+    padding: 0;
+}
+.dados-empresa h2, .dados-empresa p {
+    margin: 5px;
+}
+.dados-empresa h4 {
+    margin: 10px;
+}
+/* ===================
+    Dados do Empregado
+   =================== */
+.dados-funcionario {
+    box-sizing: content-box ;
+    padding-top: 5px;
+}
+.dados-funcionario span {
+    font-weight: bold;
+}
+.linha {
+    display: flex;
+    border-width: 0 0 1.5px 0;
+    border-style: solid;
+    border-color: #000000;
+}
+.linha p:first-child {
+    flex: 600px;
+}
+.linha p:nth-child(2) {
+    flex: 200px;
+    border-width: 0 0 0 1.5px;
+    border-style: solid;
+    border-color: #000000;
+}
+.linha p:last-child {
+    width: 200px;
+    border-width: 0 0 0 1.5px;
+    border-style: solid;
+    border-color: #000000;
+
+}
+#sem-borda {
+    border-width: 0
+}
+.linha p {
+    padding-left: 5px;
+}
+/* ==========================
+    Informações do Pagamento
+   ========================== */
+
+.titulos {
+    display: flex;
+    outline: 1.5px solid #000000;
+}
+.titulos h3 {
+    display: flex;
+    justify-content: center;
+    background-color: #909090;
+}
+.valores p {
+    padding-left: 5px;
+    margin: 16px 0;
+}
+.saldos {
+    border-width: 1.5px 0px 1.5px 0;
+    border-style: solid;
+    border-color: #000000;
+    display: flex;
+}
+.saldos, .titulos h3 {
+    margin: 0;
+}
+.saldos .cards:first-child,
+.titulos h3:first-child {
+    width: 400px;
+    border-left: 0;
+    margin: 0;
+}
+.saldos .cards:nth-child(2),
+.titulos h3:nth-child(2) {
+    width: 130px;
+    border-left: 1.5px solid #000000;
+}
+.saldos .cards:nth-child(3),
+.titulos h3:nth-child(3) {
+    width: 270px;
+    border-left: 1.5px solid #000000;
+}
+.saldos .cards:last-child,
+.titulos h3:last-child {
+    width: 200px;
+    border-left: 1.5px solid #000000;
+}
+.totais {
+    border-bottom: 1.5px solid #000000;
+}
+.linha-totais {
+    display: flex;
+    justify-content: end;
+}
+.valores-totais {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-width: 0 0 1.5px 1.5px;
+    border-style: solid;
+    border-color: #000000;
+    background-color: #909090;
+    padding: 0 5px 0;
+}
+#bruto {
+    width: 270px;
+}
+#desc-total {
+    width: 200px;
+}
+#liquido {
+    width: 470px;
+    border-bottom: 0;
+}
+.valores-totais h3 + p {
+    font-size: 18px;
+    font-weight: bold;
+}
+/* ==========================
+    Rodapé com Infos de Base
+   ========================== */
+.recebimento {
+    display: flex;
+    padding-left: 5px;
+    padding-right: 5px;
+    height: 47px;
+    border-bottom: 1.5px solid #000000;
+    align-items: center;
+    justify-content: space-between;
+}
+.assinatura {
+    display: flex;
+}
+
+/* ==========================
+    Rodapé com Infos de Base
+   ========================== */
+
+.coluna {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 167px;
+    padding: 10px;
+}
+.coluna h3 + p {
+    font-size: 18px;
+    font-weight: bold;
+}
+footer {
+    display: flex;
+    width: 1000px;
+}
+
+button {
+    width: 70px;
+    height: 20px;
+    margin-bottom: 50px;
+}
